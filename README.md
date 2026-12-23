@@ -1,45 +1,191 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# ABOL TABOL COURT
 
-# Run and deploy your AI Studio app
+### The Supreme Court of Nonsense
 
-This contains everything you need to run your app locally.
+**আপনার ছোট্ট অপরাধ, আমাদের বিশাল বিচার!**\
+*Your little crime. Our enormous judgement.*
 
-View your app in AI Studio: https://ai.studio/apps/59ad1762-c00f-40c5-ac09-9193c777ec62
+ABOL TABOL COURT is an interactive Bengali comedy courtroom game where
+ordinary everyday actions are transformed into wonderfully ridiculous
+legal cases. Enter a harmless "crime", face the court, hear the
+arguments, and receive a suitably absurd verdict.
 
-## Run Locally
+## 🔗 Project Links
 
-**Prerequisites:**  Node.js
+-   **Live website:** https://abol-tabol-court.onrender.com/
+-   **GitHub repository:**
+    https://github.com/global6galliance-pixel/abol-tabol-court
 
+> The live version is hosted on Render's free web-service plan. Free
+> services may spin down after a period of inactivity, so the first
+> visit after inactivity can take a little longer while the service
+> wakes up.
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+## 🎭 The Courtroom
 
+Welcome to a fictional Bengali royal courtroom: **The Supreme Court of
+Nonsense --- Calcutta Bench**.
 
-## Recorded character audio
+The court features four characters:
 
-The project bundles 63 ElevenLabs MP3 clips under `public/audio/` and maps them through `public/audio/manifest.json`. Fixed courtroom lines use the exact matching recording. Dynamic or unmatched lines are caption-only; browser speech synthesis is intentionally not used as a substitute. See [AUDIO_INTEGRATION_NOTES.md](./AUDIO_INTEGRATION_NOTES.md) for the clip map and known limitations.
+-   **Judge Maharaja** --- the grumpy, grand authority presiding over
+    the court.
+-   **Announcer** --- introduces proceedings and keeps the courtroom
+    moving.
+-   **Bailiff** --- maintains order and handles courtroom formalities.
+-   **Accused / Defendant** --- the unfortunate person facing the
+    court's ridiculous allegations.
 
+Players can submit their own everyday "crimes" or choose from examples.
+The court processes the case and presents a humorous outcome.
 
-## Dynamic character voices (ElevenLabs)
+## ✨ Features
 
-The app uses bundled MP3s first for exact recorded lines. When a dialogue line is dynamic or has no matching local recording, the server can generate speech using the configured ElevenLabs voice for that character. The API key is read only by the server and is never sent to the browser.
+-   **Interactive courtroom experience** with a theatrical
+    four-character stage.
+-   **Dynamic crime processing** that turns user-submitted situations
+    into courtroom cases.
+-   **Multiple verdict outcomes**, including guilty, mercy, acquittal
+    and investigation-style outcomes, depending on the case.
+-   **Animated character puppets** and character reactions.
+-   **Character dialogue and voice playback**, combining prepared audio
+    with dynamically generated speech where required.
+-   **ElevenLabs text-to-speech integration** for dynamic dialogue.
+-   **Background music and sound effects**, with audio controls.
+-   **Hall of Shame** and **Statute Book** sections.
+-   **Verdict certificate** reflecting the outcome of the trial.
 
-1. Copy `.env.example` to `.env`.
-2. Set `ELEVENLABS_API_KEY` and the four character voice IDs (`ELEVENLABS_VOICE_ID_JUDGE`, `..._ANNOUNCER`, `..._BAILIFF`, `..._DEFENDANT`).
-3. Keep `.env` out of Git; never use a `VITE_` prefix for secrets.
-4. Run `npm install`, then `npm run dev`.
-5. Open `http://localhost:3000`. Check `http://localhost:3000/api/tts/status` to confirm which character voices are configured.
+## 🧰 Technology
 
-The default dynamic model is `eleven_v3`, which supports Bengali. Generated speech uses credits and requires an internet connection. If the API is unavailable or unconfigured, the app keeps the dialogue captions and animations and does not substitute a different voice.
+The project uses:
 
-For production, build with `npm run build`, configure the same environment variables on your Node hosting service, and run `npm start`. A static-only host cannot keep the ElevenLabs API key secret; deploy the Express server or a separate secure backend.
+-   React
+-   TypeScript
+-   Vite
+-   Node.js
+-   Express
+-   ElevenLabs Text-to-Speech API
+-   Google GenAI integration
+-   HTML and CSS
 
+## 🗣️ Audio and Voice System
 
-### ElevenLabs voice configuration
+The courtroom uses character-specific prerecorded audio for prepared
+dialogue, alongside ElevenLabs-generated speech for supported dynamic
+dialogue.
 
-The Announcer voice ID is prefilled in `.env.example` (`qf9kxUM7vHrthonMJxYv`). Add your Judge, Bailiff, and Defendant voice IDs and your private API key to `.env`. Do not commit `.env`.
+The server handles text-to-speech requests so that API credentials are
+not exposed in the browser. Keep all API keys private and configure them
+as server-side environment variables.
+
+## 🚀 Run Locally
+
+### Prerequisites
+
+-   Node.js and npm
+-   Git
+-   API credentials required by the integrations you intend to use
+
+### 1. Clone the repository
+
+``` bash
+git clone https://github.com/global6galliance-pixel/abol-tabol-court.git
+cd abol-tabol-court
+```
+
+### 2. Install dependencies
+
+``` bash
+npm install
+```
+
+### 3. Configure environment variables
+
+Create a `.env` file in the project root. Add the required keys using
+the variable names below:
+
+``` env
+ELEVENLABS_API_KEY_MAIN=
+ELEVENLABS_API_KEY_ANNOUNCER=
+
+ELEVENLABS_VOICE_ID_JUDGE=
+ELEVENLABS_VOICE_ID_ANNOUNCER=
+ELEVENLABS_VOICE_ID_BAILIFF=
+ELEVENLABS_VOICE_ID_DEFENDANT=
+
+ELEVENLABS_MODEL_ID=
+```
+
+Set each value using your own API credentials and voice configuration.
+If your current project configuration requires a Google GenAI API key,
+add that variable using the exact name expected by the application code.
+
+**Important:** Never commit `.env` or publish API keys. The repository's
+`.gitignore` should keep environment files out of Git.
+
+### 4. Start the development server
+
+``` bash
+npm run dev
+```
+
+Open the local address printed in the terminal.
+
+### 5. Create a production build
+
+``` bash
+npm run build
+```
+
+### 6. Run in production mode
+
+``` bash
+npm run start
+```
+
+The server uses the `PORT` environment variable when provided by the
+hosting platform.
+
+## ☁️ Deployment
+
+The live application is deployed on **Render** and connected to this
+GitHub repository.
+
+When automatic deployment is enabled, pushing a new commit to the
+connected deployment branch (currently intended to be `main`) triggers a
+new deployment.
+
+Typical update workflow:
+
+``` bash
+git add .
+git commit -m "Describe your changes"
+git push
+```
+
+After pushing, check the Render deployment events and logs to confirm
+that the build and deployment completed successfully.
+
+## 🔐 Security Notes
+
+-   Do not commit `.env` files, API keys, tokens, or other secrets.
+-   Configure production secrets in the hosting provider's
+    environment-variable settings.
+-   Do not place private API credentials in frontend code.
+-   Use your own API accounts and comply with the relevant providers'
+    terms and usage limits.
+
+## 🎮 Try the Court
+
+Visit the live experience:
+
+**https://abol-tabol-court.onrender.com/**
+
+Enter the courtroom, submit a perfectly ordinary offence, and let the
+Supreme Court of Nonsense decide your fate.
+
+------------------------------------------------------------------------
+
+**ABOL TABOL COURT · Supreme Court of Nonsense · Calcutta Bench**
+
+*Analyze nothing. Judge everything.*
