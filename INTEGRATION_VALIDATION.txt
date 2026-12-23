@@ -1,0 +1,49 @@
+ABOL TABOL COURT — RECORDED AUDIO INTEGRATION VALIDATION
+
+Source project: remix-abol-tabol-court (9).zip
+Audio source: normalized v2 archive prepared from audiofiles.zip, including the replacement announcer C04 clip
+
+INTEGRATION
+- 63 MP3 files copied into public/audio/.
+- 63 manifest entries; every manifest URL resolves to an existing MP3.
+- All 63 files were successfully probed by ffprobe; durations range from 2.56 to 10.45 seconds.
+- No REVIEW_REQUIRED long C04 recording was copied into public/audio/.
+- Fixed dialogue lines are mapped to the corresponding recorded character clip.
+- Dynamic user-authored text and unmatched fixed lines now request ElevenLabs TTS through a server-side proxy, using the corresponding character voice ID. If the API is unconfigured or fails, they remain caption-only.
+- Browser speech synthesis is not used as an automatic fallback. The ElevenLabs API key remains server-side.
+- V01, V02, V03 remain available in the manifest but are not automatically selected because the current punishment engine does not guarantee those exact sentencing outcomes.
+
+TESTS / CHECKS
+- TypeScript/TSX syntax parsing: 51 files checked, 0 syntax errors.
+- Runtime/unit tests: 50 passed, 0 failed. Tests were transpiled into a temporary CommonJS harness; a stub was used only for the visual CourtArtwork asset import in this non-browser test environment.
+- Audio manifest integrity: 63/63 expected IDs present, 0 missing files, 0 invalid MP3 probes.
+
+LIMITATIONS
+- A full Vite production build was not run because npm dependency installation timed out in this environment.
+- C04 was separately listened to and checked against its intended sentence. The other 62 files were checked for file integrity and duration, but were not all individually listened to/transcribed. This confirms the app mapping and audio-file integrity, not perfect acoustic transcript verification for every clip.
+- This ZIP includes the source and local audio assets; it is not a prebuilt production bundle. Prerecorded lines work without ElevenLabs. Dynamic TTS requires internet access, an API key and four voice IDs.
+- The dynamic TTS backend was syntax-parsed but could not be run end-to-end here because dependency installation timed out. The actual ElevenLabs request cannot be tested until the user configures their own key and voice IDs.
+- The previous 50 existing unit tests were run before the dynamic TTS change. They were not rerun after this change because dependencies could not be installed in this environment.
+
+DYNAMIC TTS IMPLEMENTATION
+- Added server/index.ts with /api/tts and /api/tts/status endpoints.
+- Added frontend ElevenLabs playback for turns without an exact local MP3.
+- Added .env.example settings for the API key, four voice IDs, model and voice settings.
+- TypeScript parser: server/index.ts and src/dialogue/voiceEngine.ts both have zero syntax parse diagnostics.
+- Full typecheck, Vite build, automated regression tests and live API test remain pending local dependency installation and credential configuration.
+
+
+ANNOUNCER VOICE CONFIGURATION UPDATE
+====================================
+Announcer ElevenLabs Voice ID supplied by user: qf9kxUM7vHrthonMJxYv
+Saved in .env.example as ELEVENLABS_VOICE_ID_ANNOUNCER. This is a voice identifier, not an API key. It becomes active after the user copies .env.example to .env (or adds the variable to their existing .env). The Judge, Bailiff, and Defendant IDs remain unconfigured. No live ElevenLabs API call was made in this update.
+
+
+ALL FOUR CHARACTER VOICE IDS CONFIGURED
+=======================================
+Judge Maharaja: HsKdRKmefrBANqbmd5br
+Announcer: qf9kxUM7vHrthonMJxYv
+Bailiff: HqsvVFM5p2b3OY1w0LN9
+Accused: dc9NZcdbk1RFcYTAUdgS
+
+All four IDs are populated in .env.example. The user must still provide their own ELEVENLABS_API_KEY in the local .env or secure server environment. No API key is included in the archive, and no live API request has been made.

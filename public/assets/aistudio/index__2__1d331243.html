@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abol Tabol Court — The Supreme Court of Nonsense</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=JetBrains+Mono:wght@500;700&family=Noto+Serif+Bengali:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="aura-backdrop" aria-hidden="true">
+    <div class="aura-orb aura-orb-gold"></div>
+    <div class="aura-orb aura-orb-crimson"></div>
+    <div class="aura-grid"></div>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button type="button" id="brand-btn" class="brand-wordmark">Abol Tabol Court</button>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <button type="button" class="nav-btn active" data-tab="COURTROOM">Courtroom</button>
+        <button type="button" class="nav-btn" data-tab="HALL_OF_SHAME">Hall of Shame</button>
+        <button type="button" class="nav-btn" data-tab="LAW_BOOK">Statute Book</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <div class="audio-cluster">
+          <button type="button" id="music-btn" class="ctrl-btn" aria-pressed="true">Music: On</button>
+          <button type="button" id="voice-btn" class="ctrl-btn" aria-pressed="true">AI Voice: On</button>
+          <button type="button" id="bengali-voice-btn" class="ctrl-btn" aria-pressed="true">বাংলা কণ্ঠ: চালু</button>
+          <button type="button" id="mute-btn" class="ctrl-btn" aria-pressed="false">Audio On</button>
+        </div>
+        <button type="button" id="new-trial-top-btn" class="btn-cta-top">New Trial</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app-main" class="app-shell"></main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Abol Tabol Court · Supreme Court of Nonsense · Calcutta Bench</span>
+      <span class="bengali-line">আপনার ছোট্ট অপরাধ, আমাদের বিশাল বিচার!</span>
+    </div>
+  </footer>
+
+  <script src="function.js" defer></script>
+</body>
+</html>

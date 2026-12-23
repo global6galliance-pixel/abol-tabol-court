@@ -1,0 +1,8 @@
+{
+  "name": "Remix Abol Tabol Court",
+  "description": "The Supreme Court of Nonsense — an interactive Bengali comedy courtroom game where everyday habits become extraordinary crimes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

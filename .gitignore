@@ -1,0 +1,16 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+# Environment variables and secrets
+.env*
+!.env.example
+# AI Studio workspace artifacts
+.aistudio/
+# Operating system and editor files
+Thumbs.db
+.vscode/
